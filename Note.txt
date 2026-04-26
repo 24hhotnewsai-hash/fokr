@@ -1,0 +1,89 @@
+@okr.bossbuiltin OKR Web Application - Full system build
+ 
+Requirements:
+- docs/input/okr-requirement.md (main requirements)
+- docs/technical_architecture.md (tech stack)
+ 
+Change requests to include:
+- change-0404-sidebar.md: Members + OKR-all links only visible to Manager; Members page shows only member OKRs
+- change-0405.md: Max 3 KRs per Objective; Submit button requires ≥1 KR; After submit no edit/add/delete KR; Unsubmitted OKR only visible to creator
+- change-0406.md: Remove Owner field from Create Objective; Add Type field (Personal/Team); Employee can only select Personal; Manager can select Personal or Team
+ 
+Run full 13-step pipeline end-to-end and deliver working application.
+----------------------
+
+Hay them Logo FPT vao va them tinh nang login, logout, Progress thi de progress bar. Them ca tinh nang add new KR vao trong tung Objective nua.
+Ngoai ra hay them giup toi 5 User khac, moi User moi hay them Vai Objective voi Moi Objective co tu 3-5 KR. Chu y data them vao phai co y nghia
+----------------------
+Màn hình login thì Account không hiển thị full name mà hãy thay bằng tên account, chính là email, Quy tắc account Tên+chữ cái đầu của Họ+Chữ Cái đầu của Tên Đệm. Ví dụ tên là Dau Sy Manh thi account là ManhDS@fpt.com. Nếu bị trùng thì thêm số vào.
+Ở màn hình login hãy thêm password. Và để default là tự động autofill vào. Mật khẩu hãy thay lại hết cho account theo quy tắc là Tên account + LoveAI. Ví dụ: ManhDS@LoveAI.
+Thêm Data Đậu Sỹ Mạnh, quyền Manager.
+Thêm tính năng Report để member tự đánh giá các KR của mình đạt bao nhiêu %.
+Thêm tính năng Grade để đánh giá Objective của member (chỉ manager mới có quyền này). Grade có chọn 1 -> 5 sao. Và có nhận xét nữa.
+Màn hình login cho người manager thì có report toàn bộ thông tin các member, tình trạng đã report, tỉ lệ tự đánh giá, nếu được thử vẽ đồ thị gì đó.
+
+Data thì hãy cho vài người đã tự grade và chấm điểm của mình rồi. Có người 10%, có người >100% (ít thôi). Và thông thường từ 60%-80% thôi.
+Data và tên các Objective hay KR (key result) hãy đổi thành tiếng Việt có ý nghĩa vào nhé. Cho các bạn trong ngành IT của công ty FPT
+
+Hãy đổi style chuyên nghiệp và customize từ trang này https://ui-ux-pro-max-skill.nextlevelbuilder.io/
+--------------
+Hãy sửa lại style sáng hơn trông đẹp mắt và dễ nhìn hơn đi
+và fix các lỗi vỡ trang. dàn lại trang và có khoảng cách giữa các item hợp lý giúp tôi.
+Hãy tìm ảnh logo FPT trên mạng đẹp để cho vào giúp tôi.
+Các Objective đã submit rồi thì không được phép add KR.
+Các button, tính năng làm sao nổi bật và dễ hình dung đó là tính năng và button.
+-----------------
+Thay logo FPT bằng ảnh ở link này (https://mms.businesswire.com/media/20230801164604/en/698855/5/FPT_Software_Doc.jpg?download=1&_gl=1*1ysy5ck*_gcl_au*MTkwMDI3MjQ1NS4xNzc1ODI5MzE3*_ga*MTg3ODE0MzQ2NS4xNzc1ODI5MzE3*_ga_ZQWF70T3FK*czE3NzU4MjkzMTckbzEkZzAkdDE3NzU4MjkzMTckajYwJGwwJGgw)
+Thêm header và footer cho trang web này.
+Tạo thêm nhiều data hơn nữa. Thêm 30 member nữa và chia vào các manager hiện tại.
+Các member đó để trạng thái vừa khai và chưa tự đánh giá.
+Thêm source code/file create docker để build Docker trên Ubuntu và deploy.
+Chú ý hãy setting để bất cả trang bên trong nào cũng sẽ nằm trong "url/f-okr". Ví dụ http://localhost:5173/f-okr/create. Tức là luôn phải chèn /f-okr/ vào trước mỗi link con của từng trang web.
+--------------
+
+Thêm tính năng Delegation management (chỉ Manager mới có quyền). Có thể assign các member từ manager này sang manager khác. Đồng thời có quyền nâng 1 member bình thường lên manager và assign member cho bạn đó).
+Logo FPT và FOKR ở menu bên trái hơi trùng với header nên bỏ đi.
+Thêm tính năng chuyển ngôn ngữ Anh/Nhật/Việt để đổi lại Menu, header, footer, button sang ngôn ngữ tương ứng. Còn nội dung Objective và KR thì cứ giữ nguyên gốc tiếng Việt như hiện tại.
+------------
+Tình năng chuyển ngôn ngữ hãy thêm 1 memnu ở phần header bên dưới tên người đăng nhập bằng 3 menu, khi nhấn vào cái nào thì tự động chuyển ngôn ngữ luôn chứ.
+Thêm màn hình để báo cáo tình trạng khai báo OKR của chỉ các member thuộc quản lý của chính manager đang login thôi.
+Thêm tính năng Subsidiaries để xem mình đang còn những việc gì, chưa submit OKR, chưa review OKR của member. Báo cáo số lượng việc/số member chưa xong, ...
+Có thể từ Subsidiaries đi đến view thông tin detail tính năng đó và đi thẳng đến màn hình review, check OKR, submit tự đánh giá, ...
+----------
+Menu chuyển ngôn ngữ thì thêm cờ các nước bên cạnh vào ngoài tên VN, GB, JP. Mà GB đổi thành EN giúp tôi.
+Hãy thêm 1 menu lớn Hướng dẫn sử dụng. Và hãy viết tài liệu user manual hướng dẫn sử dụng các tính năng của cả trang Web này. Mỗi màn hình là 1 submenu và hướng dẫn cách dùng, tạo data, nhấn button như thế nào thì sẽ làm được gì và đi đến đâu chi tiết để người không biết gì cũng đọc là dùng được trang web này.
+Phần menu Hướng dẫn này hãy để style hoặc màu hơi khác thể hiện nó là phần riêng (phụ) nhé!
+
+-------------
+"Menu chuyển ngôn ngữ thì thêm cờ các nước" là logo lá cờ của 3 nước Việt Nam,  Anh, Nhật ấy. -> Hãy tìm và thay vào vị trí các menu chuyển ngữ đó (logo cờ + chữ viết Tắt Ngôn ngữ: VN, EN, JP).
+Phần hướng dẫn sử dụng hãy chụp hình 1 màn hình đó và các hướng dẫn nên trực quan hơn.
+
+
+=========================
+
+Step 1. Hướng dẫn tôi commit lên github
+Step 2. Hướng dẫn tôi git source trên github về Ubuntu server và build web lên để chạy. Thêm sub folder thành kiểu: http://ip server trên AWS/f-okr/ chi tiết để tôi deploy toàn bộ project này lên đó
+
+
+https://github.com/manhdauvn09-manhds/F-OKR.git
+
+===============
+
+Tôi muốn Giờ hãy hướng dẫn tôi cách build riêng 1 web khác cùng trên 1 server ubuntu để chạy song với với version okr-web cũ đã build (trên cùng IP) đó thì hướng dẫn toàn bộ giúp tôi.
+Ubuntu đó là chạy trên AWS, ip public là 52.62.81.34.
+Version okr-web cũ đang chạy ở link http://52.62.81.34/f-okr/. Tuy nhiên khi vào các link con của nó thì nó vẫn không chèn thêm /f-okr/ vào đâu. Ví dụ http://52.62.81.34/okr-all, http://52.62.81.34/team-report, ...
+
+Tôi muốn get source trên github về folder khác và build bằng Docker và tạo ra subfolder kiểu gì để version mới này chạy độc lập mà không ảnh hưởng cái web cũ kia. Hãy tạo file script copy dễ dàng từng việc/nhóm việc.
+
+-------------------
+
+Deploy============
+# 1. Clone source
+sudo apt-get update -y && sudo apt-get install -y git
+sudo git clone https://github.com/manhdauvn09-manhds/okr-web.git /opt/okr-web
+sudo chown -R $USER:$USER /opt/okr-web
+cd /opt/okr-web
+
+# 2. Cấp quyền & chạy deploy
+chmod +x deploy.sh
+./deploy.sh
